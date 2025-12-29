@@ -1,0 +1,67 @@
+ <%- include('./partials/start.ejs') %>
+
+     <div class="">
+        <div class="content-wrapper">
+            <div class="row d-flex justify-content-center">
+                <div class="col-md-6 grid-margin stretch-card">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Edit Movie</h4>
+
+                            <form action="/edit-movie/<%= editMov._id %>" method="post"
+                                enctype="multipart/form-data" class="forms-sample">
+
+                                <div class="form-group">
+                                    <label>Movie Name</label>
+                                    <input type="text" class="form-control" name="name" value="<%= editMov.name %>">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Genre</label>
+                                    <select class="form-control" name="genre">
+                                        <option value="Action" <%=editMov.genre=="Action" ?"selected":"" %>>Action </option>
+                                        <option value="Drama" <%=editMov.genre=="Drama" ?"selected":"" %>>Drama</option>
+                                        <option value="Comedy" <%=editMov.genre=="Comedy" ?"selected":"" %>>Comedy
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    
+                                    <label for="file">Movie Cover</label>
+                                    <input type="file" class="form-control" name="file">
+                                    <img src="/<%= editMov.file %>" width="100">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Release Date</label>
+                                    <input type="date" class="form-control" name="date" value="<%= editMov.date %>">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Rating</label>
+                                    <select class="form-control" name="rating">
+                                        <option value="1" <%=editMov.rating=="1" ?"selected":"" %>>1</option>
+                                        <option value="2" <%=editMov.rating=="2" ?"selected":"" %>>2</option>
+                                        <option value="3" <%=editMov.rating=="3" ?"selected":"" %>>3</option>
+                                        <option value="4" <%=editMov.rating=="4" ?"selected":"" %>>4</option>
+                                        <option value="5" <%=editMov.rating=="5" ?"selected":"" %>>5</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea class="form-control" name="desc"><%= editMov.desc %></textarea>
+                                </div>
+
+                                <button class="btn btn-primary">Update Movie</button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <%- include('./partials/end.ejs') %> 
